@@ -1,0 +1,158 @@
+{
+  "name": "landing-poncho-corporativa",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "14.1.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  }
+}
+/** @type {import('next').NextConfig} */
+const nextConfig = {};
+
+module.exports = nextConfig;
+/** @type {import('next').NextConfig} */
+const nextConfig = {};
+
+module.exports = nextConfig;
+{
+  "compilerOptions": {
+    "target": "es5",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": false,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "module": "esnext",
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules"]
+}
+export const metadata = {
+  title: "Emir — Portfolio Corporativo",
+  description: "Landing profesional con estética Poncho Salteño"
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="es">
+      <body>{children}</body>
+    </html>
+  );
+}
+:root {
+  --rojo-poncho: #8A0A0A;
+  --rojo-acento: #B31312;
+  --negro-poncho: #1A1A1A;
+  --arena: #F2E9D8;
+  --blanco: #ffffff;
+
+  --radius: 12px;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--negro-poncho);
+  color: var(--arena);
+  line-height: 1.6;
+}
+
+section {
+  padding: 100px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+h1, h2, h3 {
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.card {
+  padding: 28px;
+  border-radius: var(--radius);
+  background: var(--rojo-poncho);
+  color: var(--arena);
+  border: 1px solid var(--rojo-acento);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  margin-bottom: 24px;
+}
+
+a {
+  color: var(--arena);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--blanco);
+}
+import Hero from "@/components/Hero";
+import SobreMi from "@/components/SobreMi";
+import Proyectos from "@/components/Proyectos";
+import Contacto from "@/components/Contacto";
+
+export default function Home() {
+  return (
+    <>
+      <Hero />
+      <SobreMi />
+      <Proyectos />
+      <Contacto />
+    </>
+  );
+}
+export default function Hero() {
+  return (
+    <section style={{ textAlign: "center" }}>
+      <img 
+        src="/avatar.jpg" 
+        alt="Foto de Emir" 
+        style={{ 
+          width: 160, 
+          height: 160, 
+          borderRadius: "50%",
+          border: "5px solid var(--rojo-acento)",
+          marginBottom: 20
+        }}
+      />
+
+      <h1 style={{ fontSize: "2.8rem" }}>Emir — Profesional & Desarrollador</h1>
+
+      <p style={{ 
+        fontSize: "1.3rem", 
+        maxWidth: 700, 
+        margin: "20px auto", 
+        opacity: 0.9 
+      }}>
+        Psicólogo, educador digital y creador de soluciones corporativas basadas en Poncho.
+      </p>
+    </section>
+  );
+}
+import data from "@/data/sobreMi.json";
+
+export default function SobreMi() {
+  return (
+    <section>
+      <h2 style={{ fontSize: "2rem" }}>Sobre mí</h2>
+      <p style={{ maxWidth: 800 }}>{data.descripcion}</p>
+    </section>
+  );
+}
